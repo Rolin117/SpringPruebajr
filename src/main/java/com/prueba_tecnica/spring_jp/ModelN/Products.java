@@ -1,36 +1,36 @@
-package Model;
+package com.prueba_tecnica.spring_jp.ModelN;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-import jakarta.annotation.Nonnull;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.Size;
+
+import jakarta.persistence.Table;
+import jakarta.persistence.Column;
 
 @Entity
+@Table(name="tb_products")
 public class Products {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name="id_product")
     private Long idProduct;
 
-    @Nonnull
-    @Size (min = 5, max = 200)
+    @Column(name="name_product")
     private String nameProduct;
 
-    @Nonnull
-    @Size (min = 5, max = 500)
+    @Column(name="description_product")
     private String descProduct;
 
-    @Min(0)
+    @Column(name="price_product")
     private BigDecimal priceProduct;
 
-    @Nonnull
-    private LocalDate  createdDateProduct;
+    @Column(name="created_date_product")
+    private LocalDate createdDateProduct;
 
     public Long getIdProduct() {
         return idProduct;
